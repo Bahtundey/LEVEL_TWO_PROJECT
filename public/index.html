@@ -193,6 +193,66 @@
       color: black;
     }
 
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      cursor: pointer;
+      width: 28px;
+      height: 22px;
+      gap: 5px;
+    }
+    .menu-toggle span {
+      display: block;
+      height: 3px;
+      width: 100%;
+      background: rgba(255,255,255,0.8);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    
+    .menu-toggle.active span:nth-child(1){
+      transform: rotate(45deg) translateY(8px);
+    }
+    .menu-toggle.active span:nth-child(2){
+      opacity: 0;
+    }
+    .menu-toggle.active span:nth-child(3){
+      transform: rotate(-45deg) translateY(-8px);
+    }
+
+   
+    @media (max-width: 768px) {
+      .menu-toggle { display: flex; }
+      nav {
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        flex-direction: column;
+        background: rgba(10,15,25,0.95);
+        border: 1px solid rgba(255,255,255,0.08);
+        border-radius: 12px;
+        padding: 14px;
+        width: 200px;
+        box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+      }
+      nav.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+      nav a.btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+    .m{
+      margin-bottom:12px
+    }
   </style>
 </head>
 <body>
@@ -204,8 +264,15 @@
         <div class="brand-sub">Real-time citizen-powered status</div>
       </div>
     </div>
-
-    <nav>
+  
+    
+    <div class="menu-toggle" id="menuToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  
+    <nav id="navMenu">
       <a class="btn primary" href="about.html">About</a>
       <a class="btn ghost" href="search.html">Search</a>
       <a class="btn" href="auth.html">Sign in</a>
@@ -237,7 +304,7 @@
 
       <div class="side-card card">
        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" width="140" height="120" style="margin-bottom:12px">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" width="140" height="120" class="m">
           <defs>
             <linearGradient id="gradGrid" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#7c5cff"/>
@@ -385,6 +452,14 @@
   </footer>
 
   <script>
+ const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+
+
     document.getElementById('year').textContent = new Date().getFullYear();
 
    
